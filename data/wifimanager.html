@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>AiGROW Wi-Fi Manager</title>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="art">
+        <div class="art-image">
+            <img src="BG.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="form-container sign-in">
+        <form id="wifiForm">
+            <div class="logo-container">
+                <img src="logo.png" alt="AiGROW Logo">
+            </div>
+            <h2>Wi-Fi Manager</h2>
+            <br>
+            <span>Please add your Wi-Fi name and Password</span>
+            <input type="text" id="ssid" name="ssid" placeholder="Wifi Name" >
+            <input type="text" id="pass" name="pass" placeholder="Password" >
+            <select id="modeSelection" name="mode">
+                <option value="s485">Climate Sensor</option>
+                <option value="MS">MultiSensor</option>
+                <option value="modeS">Weather-Station</option>
+                <option value="as">Smart Climate Sensor</option>
+            </select>
+
+            <div id="multiSensorOptions" style="display: none; margin-top: 10px;">
+                <label for="sensorSelection">Select Sensor:</label>
+                <select id="sensorSelection" name="sensor">
+                    <option value="sensor1">Sensor 1</option>
+                    <option value="sensor2">Sensor 2</option>
+                    <option value="sensor3">Sensor 3</option>
+                    <option value="sensor4">Sensor 4</option>
+                </select>
+            </div>
+
+            <input type="submit" value="Submit" id="submit-btn">
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('modeSelection').addEventListener('change', function () {
+        document.getElementById('multiSensorOptions').style.display = (this.value === 'MS') ? 'block' : 'none';
+    });
+
+    document.getElementById('wifiForm').addEventListener('submit', function (event) {
+        event.preventDefault();  // Prevent default form submission
+
+        const ssid = document.getElementById('ssid').value || ""; // Allow empty values
+        const pass = document.getElementById('pass').value || "";
+        const mode = document.getElementById('modeSelection').value;
+        const sensor = document.getElementById('sensorSelection') ? document.getElementById('sensorSelection').value : "";
+
+        const data = { ssid, pass, mode, sensor };
+
+        fetch('/save-wifi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.text())
+        .then(data => alert('Wi-Fi settings saved!'))
+        .catch(error => console.error('Error:', error));
+    });
+
+</script>
+
+</body>
+</html>
